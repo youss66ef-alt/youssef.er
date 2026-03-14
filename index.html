@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تجربة الكاميرا</title>
+</head>
+
+<body>
+
+<h2>⚠️ كل واحد يخلي باله على نفسه - يــوســفha</h2>
+<p>اضغط سماح لتشغيل الكاميرا.</p>
+
+<video id="camera" autoplay></video>
+
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+  document.getElementById("camera").srcObject = stream;
+})
+.catch(err => {
+  console.log("لم يتم السماح باستخدام الكاميرا");
+});
+</script>
+
+</body>
+</html>
